@@ -1,0 +1,100 @@
+
+Build a complete production-ready project that sends a daily weather SMS using Python, OpenWeather API, Twilio, and GitHub Actions.
+
+### Requirements
+
+Create a Python script that:
+1. Fetches weather data using OpenWeather One Call API 3.0
+2. Extracts:
+   - Daily high temperature
+   - Daily low temperature
+   - Probability of rain (%)
+   - UV index range in the afternoon(3pm pst to 7pm pst)
+3. Formats a short, readable SMS message
+4. Sends the SMS using Twilio
+
+### Constraints
+
+- Use Python 3.11
+- Use only:
+  - requests
+  - twilio
+- All secrets must come from environment variables (no hardcoding)
+- Handle errors gracefully (API failure, missing env vars, etc.)
+- Code should be clean, modular, and readable
+
+### Environment Variables
+
+The script must use these variables:
+
+OPENWEATHER_API_KEY  
+TWILIO_ACCOUNT_SID  
+TWILIO_AUTH_TOKEN  
+TWILIO_FROM_NUMBER  
+TO_NUMBER  
+LAT  
+LON  
+UNITS (imperial or metric)
+
+### Output SMS format
+
+Example:
+
+"Good morning! High 75°F, low 55°F, rain 30%, UV range from 3 to 7 . Wear sunscreen."
+
+Add smart suggestions:
+- If UV >= 3 and UV <= 7 → "Wear sunscreen"
+- If rain >= 50% → "Bring an umbrella"
+- If hot (>90°F or >32°C) → "Stay hydrated"
+
+### Project Structure
+
+Generate the full project:
+
+weather-sms-agent/
+  weather_sms.py
+  requirements.txt
+  .github/workflows/send_weather_sms.yml
+  README.md
+
+### GitHub Actions Workflow
+
+- Runs daily using cron
+- Also supports manual trigger (workflow_dispatch)
+- Installs dependencies
+- Runs the Python script
+- Uses GitHub Secrets for environment variables
+
+### Cron Requirement
+
+Default schedule:
+- 14:00 UTC daily (7 AM Pacific Daylight Time)
+
+### Code Quality
+
+- Use functions:
+  - get_weather()
+  - build_message()
+  - send_sms()
+- Include logging via print statements
+- Include proper exception handling
+- Use type hints
+
+### README.md
+
+Include:
+- Setup instructions
+- How to get API keys
+- How to add GitHub secrets
+- How to run locally
+- How to test GitHub Actions
+
+### Deliverables
+
+Return:
+1. Full Python script
+2. requirements.txt
+3. GitHub Actions YAML file
+4. README.md
+
+Make everything copy-paste ready and production-safe.

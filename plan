@@ -1,0 +1,7 @@
+1. Create project files: `weather_sms.py`, `requirements.txt`, `.github/workflows/send_weather_sms.yml`, `README.md`.
+2. Read env vars and validate required configuration.
+3. Fetch today's weather from Open-Meteo Forecast API.
+4. Compute POP rain % and UV range for 3pm–7pm (fixed PST UTC-8).
+5. Build a short SMS + smart suggestions.
+6. Send the SMS via Twilio.
+7. Run daily via GitHub Actions schedule + allow manual dispatch.
